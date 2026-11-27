@@ -1,0 +1,39 @@
+{
+  "name": "recovph",
+  "private": true,
+  "version": "1.0.0",
+  "description": "RECOVPH - The Philippines' All-in-One Lost & Found Recovery Platform",
+  "type": "module",
+  "scripts": {
+    "dev": "node server/index.js",
+    "build": "vite build",
+    "start": "NODE_ENV=production node server/index.js",
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "node scripts/migrate.js",
+    "geo:import": "node scripts/import-psgc.js",
+    "email:check": "node scripts/check-email.js",
+    "verify:email": "node scripts/verify-email.js",
+    "verify:all": "node scripts/verify-all.js",
+    "verify:phase2": "node scripts/verify-phase2.js",
+    "verify:phase3": "node scripts/verify-phase3.js",
+    "seed:config": "node scripts/seed-config.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

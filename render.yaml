@@ -1,0 +1,30 @@
+# Render blueprint. Requires a paid instance type because disks are not
+# available on Render's free plan. See docs/DEPLOYMENT.md.
+services:
+  - type: web
+    name: recovph
+    runtime: node
+    plan: starter
+    buildCommand: npm ci && npm run build
+    startCommand: node server/index.js
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: RECOVPH_DATA_DIR
+        value: /var/data
+      - key: RECOVPH_SECRET
+        generateValue: true
+      - key: RECOVPH_APP_URL
+        sync: false
+      - key: RECOVPH_EMAIL_PROVIDER
+        sync: false
+      - key: RECOVPH_EMAIL_API_KEY
+        sync: false
+      - key: RECOVPH_EMAIL_FROM
+        sync: false
+    disk:
+      name: recovph-data
+      mountPath: /var/data
+      sizeGB: 1

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+server/data/
+logs/
+*.log
+.DS_Store
+.verify-data/
+recovph-*.zip
